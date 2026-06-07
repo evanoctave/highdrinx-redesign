@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-06-07T00:00:00Z",
+  "title": "Design System: Highdrinx",
+  "extensions": {
+    "colorMeta": {
+      "walnut-deep":       { "role": "primary",   "displayName": "Walnut Deep",       "canonical": "oklch(14% 0.025 55deg)",  "tonalRamp": ["#0f0b07","#1e1810","#2e2518","#3e3222","#524430","#6b5a3e","#8a7456","#b09878"] },
+      "walnut-surface":    { "role": "primary",   "displayName": "Walnut Surface",    "canonical": "oklch(17% 0.028 55deg)",  "tonalRamp": ["#0f0b07","#1e1810","#261e14","#2e2518","#3e3222","#524430","#8a7456","#b09878"] },
+      "walnut-raised":     { "role": "primary",   "displayName": "Walnut Raised",     "canonical": "oklch(20% 0.03 55deg)",   "tonalRamp": ["#0f0b07","#1e1810","#2e2518","#3e3222","#524430","#6b5a3e","#8a7456","#c4b090"] },
+      "cream-primary":     { "role": "neutral",   "displayName": "Cream Primary",     "canonical": "oklch(93% 0.012 85deg)",  "tonalRamp": ["#2a2418","#4a3e2c","#6e5e42","#8a7860","#a89878","#c4b090","#d6ceba","#f0ebe0"] },
+      "cream-secondary":   { "role": "neutral",   "displayName": "Cream Secondary",   "canonical": "oklch(84% 0.015 80deg)",  "tonalRamp": ["#2a2418","#4a3e2c","#6e5e42","#8a7860","#a89878","#c4b090","#d6ceba","#f0ebe0"] },
+      "amber-accent":      { "role": "secondary", "displayName": "Amber Accent",      "canonical": "oklch(58% 0.09 65deg)",   "tonalRamp": ["#2a1a06","#3e2808","#5a3c10","#7a5728","#9a6e30","#b07c3a","#c89a52","#e0be80"] },
+      "amber-accent-muted":{ "role": "tertiary",  "displayName": "Amber Muted",       "canonical": "oklch(42% 0.07 60deg)",   "tonalRamp": ["#1e1008","#2a1a06","#3e2808","#5a3c10","#7a5728","#9a6e30","#b07c3a","#c89a52"] }
+    },
+    "typographyMeta": {
+      "display":  { "displayName": "Display",  "purpose": "Hero headings only. One per page section. The brand voice at full volume." },
+      "headline": { "displayName": "Headline", "purpose": "Section headings, product names on detail pages. Young Serif at considered scale." },
+      "title":    { "displayName": "Title",    "purpose": "Sub-section labels, card titles, nav items. Bricolage Grotesque, medium weight." },
+      "body":     { "displayName": "Body",     "purpose": "Running text, product descriptions. Max 68ch. Never rushed." },
+      "label":    { "displayName": "Label",    "purpose": "Tags, material callouts, form labels. Short runs only. Never body copy." }
+    },
+    "shadows": [
+      { "name": "account-ambient",  "value": "0 2px 8px oklch(0% 0 0 / 0.3)", "purpose": "Form fields and containers on account surfaces only. Signals interactivity, not elevation." }
+    ],
+    "motion": [
+      { "name": "ease-reveal",    "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Scroll-triggered reveals: opacity 0→1, translateY 24px→0. Duration 600ms." },
+      { "name": "ease-state",     "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "State transitions (button hover, nav active). Duration 200ms." },
+      { "name": "ease-drawer",    "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Mobile nav drawer translateX entrance. Duration 280ms." }
+    ],
+    "breakpoints": [
+      { "name": "sm",  "value": "640px"  },
+      { "name": "md",  "value": "768px"  },
+      { "name": "lg",  "value": "1024px" },
+      { "name": "xl",  "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main CTA. Cream on walnut. Amber on hover. Sharp corners.",
+      "html": "<button class=\"ds-btn-primary\">Shop Benches</button>",
+      "css": ".ds-btn-primary { display: inline-block; background: #f0ebe0; color: #1e1810; padding: 14px 40px; border: none; border-radius: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; transition: background 200ms cubic-bezier(0.16, 1, 0.3, 1), color 200ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-primary:hover { background: #b07c3a; color: #f0ebe0; } .ds-btn-primary:focus-visible { outline: 2px solid #b07c3a; outline-offset: 3px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action on dark surfaces. Outlined, no fill. Sharp corners.",
+      "html": "<button class=\"ds-btn-ghost\">Learn More</button>",
+      "css": ".ds-btn-ghost { display: inline-block; background: transparent; color: #f0ebe0; padding: 13px 39px; border: 1px solid #d6ceba; border-radius: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; transition: border-color 200ms cubic-bezier(0.16, 1, 0.3, 1), color 200ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-ghost:hover { border-color: #b07c3a; color: #b07c3a; } .ds-btn-ghost:focus-visible { outline: 2px solid #b07c3a; outline-offset: 3px; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "description": "Form field. Bottom-border only. Amber on focus. No radius.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-field-label\">Email address</label><input class=\"ds-input\" type=\"email\" placeholder=\"you@example.com\" /></div>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 8px; } .ds-field-label { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #d6ceba; } .ds-input { background: #2e2518; color: #f0ebe0; border: none; border-bottom: 1px solid #d6ceba; border-radius: 0; padding: 10px 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 1rem; font-weight: 400; line-height: 1.65; outline: none; transition: border-color 200ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-input::placeholder { color: #7a5728; } .ds-input:focus { border-bottom: 2px solid #b07c3a; padding-bottom: 9px; }"
+    },
+    {
+      "name": "Nav Bar",
+      "kind": "nav",
+      "description": "Fixed top nav. Wordmark left in Young Serif. Links right in label style. Cart icon far right.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-wordmark\" href=\"/\">Highdrinx</a><div class=\"ds-nav-links\"><a class=\"ds-nav-link\" href=\"/shop\">Shop</a><a class=\"ds-nav-link ds-nav-link--active\" href=\"/about\">About</a><a class=\"ds-nav-link\" href=\"/contact\">Contact</a><a class=\"ds-nav-cart\" href=\"/cart\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><path d=\"M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z\"/><line x1=\"3\" y1=\"6\" x2=\"21\" y2=\"6\"/><path d=\"M16 10a4 4 0 01-8 0\"/></svg></a></div></nav>",
+      "css": ".ds-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; height: 64px; background: #261e14; } .ds-nav-wordmark { font-family: 'Young Serif', Georgia, serif; font-size: 1.25rem; font-weight: 400; color: #f0ebe0; text-decoration: none; letter-spacing: 0; } .ds-nav-links { display: flex; align-items: center; gap: 32px; } .ds-nav-link { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #d6ceba; text-decoration: none; padding-bottom: 2px; border-bottom: 2px solid transparent; transition: color 200ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-nav-link:hover { color: #f0ebe0; } .ds-nav-link--active { color: #f0ebe0; border-bottom-color: #b07c3a; } .ds-nav-cart { color: #d6ceba; display: flex; align-items: center; transition: color 200ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-nav-cart:hover { color: #f0ebe0; }"
+    },
+    {
+      "name": "Product Card",
+      "kind": "card",
+      "description": "Product listing unit. Image full-bleed, name and price below. No border, no shadow. Walnut surface tones.",
+      "html": "<a class=\"ds-product-card\" href=\"/shop/walnut-bench-01\"><div class=\"ds-product-card-image\"><img src=\"https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80\" alt=\"Solid walnut bench, hand-finished, natural grain visible\" /></div><div class=\"ds-product-card-info\"><span class=\"ds-product-card-material\">Solid Walnut</span><h3 class=\"ds-product-card-name\">Low Bench No. 3</h3><span class=\"ds-product-card-price\">$420</span></div></a>",
+      "css": ".ds-product-card { display: block; text-decoration: none; background: #261e14; transition: background 200ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-product-card:hover { background: #2e2518; } .ds-product-card-image { width: 100%; aspect-ratio: 4/3; overflow: hidden; } .ds-product-card-image img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-product-card:hover .ds-product-card-image img { transform: scale(1.03); } .ds-product-card-info { padding: 16px 24px 24px; } .ds-product-card-material { display: block; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #7a5728; margin-bottom: 6px; } .ds-product-card-name { font-family: 'Young Serif', Georgia, serif; font-size: 1.1rem; font-weight: 400; color: #f0ebe0; margin: 0 0 8px; line-height: 1.25; } .ds-product-card-price { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 1rem; font-weight: 500; color: #b07c3a; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Walnut Cabinet",
+    "overview": "This system feels like the inside of a beautifully made piece of furniture: warm, deep, and materially grounded. The surface is never cold black and never safe beige. It is the color of walnut heartwood, the grain of old-growth timber, the amber warmth of a workshop at dusk. Every design decision should read as if it was made by the same hands that shaped the benches.\n\nTypography is unhurried. Young Serif carries the voice of a museum placard next to a well-made object: contemporary enough to feel now, warm enough to feel human. Bricolage Grotesque handles utility without friction.\n\nMotion is choreographed but never performative. Reveals should feel like an object emerging into light, not a landing-page animation.",
+    "keyCharacteristics": [
+      "Deep walnut surface as the primary canvas — the palette IS the material",
+      "Committed color strategy: warm umber carries 60%+ of each brand surface",
+      "Young Serif for display: contemporary old-style with warmth, not elegance for its own sake",
+      "Square-cornered buttons and forms: no rounded softness, no template feeling",
+      "Imagery earns its place: one decisive product photograph beats five mediocre ones",
+      "Choreographed scroll reveals on brand surfaces; flat and clear on account surfaces"
+    ],
+    "rules": [
+      { "name": "The One Accent Rule",       "body": "Amber appears on ≤15% of any given screen. It signals action (CTA hover, price) or active state. Using it on decorative elements dilutes its meaning.",                          "section": "colors" },
+      { "name": "The No-Pure-Black Rule",    "body": "The background is never #000000. The surface is walnut. If a color passes the 'generic dark mode' test, it is wrong.",                                                        "section": "colors" },
+      { "name": "The Unhurried Scale Rule",  "body": "Ratio between display and body is never less than 3:1. A flat type scale reads as uncommitted.",                                                                               "section": "typography" },
+      { "name": "The Serif-for-Voice Rule",  "body": "Young Serif appears only in display and headline roles. Using it at body size makes it a wallpaper texture, not a voice.",                                                     "section": "typography" },
+      { "name": "The Tonal Depth Rule",      "body": "Depth comes from the walnut ramp, not from shadows. If an element needs a shadow to feel elevated, it needs a different background color first.",                              "section": "elevation" }
+    ],
+    "dos": [
+      "Do use oklch() for all color definitions in actual CSS. The hex values are sRGB approximations for tooling.",
+      "Do use Young Serif only at display (≥1.75rem) sizes.",
+      "Do let product photography carry the brand surface. One decisive image beats three catalog shots.",
+      "Do use square corners on interactive elements. The 0px radius is intentional.",
+      "Do apply prefers-reduced-motion to every scroll entrance animation.",
+      "Do treat the account surface as product-register: lighter background, less art direction, more clarity.",
+      "Do vary vertical spacing for rhythm: 128px between hero sections, 64px between sections, 32px within groups."
+    ],
+    "donts": [
+      "Don't use a generic Shopify theme layout: cookie-cutter product grid, same-as-everyone-else nav, stock lifestyle photography.",
+      "Don't use Etsy marketplace aesthetics: busy listings, discount callout badges, 'Handmade with love' copy patterns.",
+      "Don't use pure black (#000000) anywhere. The background is walnut, not void.",
+      "Don't round button or container corners. Pill-shaped buttons belong to a softer brand register.",
+      "Don't use background-clip:text gradient effects. Weight and scale carry emphasis.",
+      "Don't put a grid of identical icon-title-text cards anywhere.",
+      "Don't use editorial-magazine aesthetics (display serif with italic drop caps, broadsheet column grids) unless the surface is a long-form written piece.",
+      "Don't use border-left accent stripes on cards, callouts, or alerts.",
+      "Don't open a modal as a first response to any user action."
+    ]
+  }
+}

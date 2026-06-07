@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+/* ── Highdrinx Design Tokens ─────────────────────────────────────────── */
+:root {
+  /* Walnut surface ramp */
+  --color-walnut-deep:    oklch(14% 0.025 55);
+  --color-walnut-surface: oklch(17% 0.028 55);
+  --color-walnut-raised:  oklch(20% 0.03  55);
+
+  /* Cream text */
+  --color-cream-primary:   oklch(93% 0.012 85);
+  --color-cream-secondary: oklch(84% 0.015 80);
+
+  /* Amber accent (used sparingly) */
+  --color-amber:       oklch(58% 0.09 65);
+  --color-amber-muted: oklch(42% 0.07 60);
+
+  /* Error */
+  --color-error: oklch(60% 0.18 25);
+
+  /* Spacing scale */
+  --space-xs: 8px;
+  --space-sm: 16px;
+  --space-md: 32px;
+  --space-lg: 64px;
+  --space-xl: 128px;
+
+  /* Motion */
+  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-state:  200ms;
+  --duration-reveal: 600ms;
+  --duration-drawer: 280ms;
+}
+
+/* ── Tailwind theme extension ─────────────────────────────────────────── */
+@theme inline {
+  --color-bg:               var(--color-walnut-deep);
+  --color-surface:          var(--color-walnut-surface);
+  --color-raised:           var(--color-walnut-raised);
+  --color-text:             var(--color-cream-primary);
+  --color-text-muted:       var(--color-cream-secondary);
+  --color-accent:           var(--color-amber);
+  --color-accent-muted:     var(--color-amber-muted);
+  --color-error:            var(--color-error);
+
+  --font-display: var(--font-young-serif);
+  --font-sans:    var(--font-bricolage);
+}
+
+/* ── Base ─────────────────────────────────────────────────────────────── */
+html { background: var(--color-walnut-deep); }
+
+body {
+  background: var(--color-walnut-deep);
+  color: var(--color-cream-primary);
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scroll reveal utility ────────────────────────────────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity var(--duration-reveal) var(--ease-reveal),
+      transform var(--duration-reveal) var(--ease-reveal);
+  }
+  .reveal.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
