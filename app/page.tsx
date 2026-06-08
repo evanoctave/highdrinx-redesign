@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { products } from '@/lib/products';
+import Reveal from '@/components/ui/Reveal';
 
 export default function HomePage() {
     const featured = products.slice(0, 2);
@@ -8,7 +9,7 @@ export default function HomePage() {
         <main>
             {/* Hero */}
             <section className="min-h-[90vh] flex flex-col justify-end px-8 md:px-16 pb-16 md:pb-24 bg-bg">
-                <div className="max-w-[800px]">
+                <Reveal className="max-w-[800px]">
                     <p className="text-[0.75rem] font-medium tracking-[0.08em] uppercase text-text-muted mb-6">
                         Handcrafted in small runs
                     </p>
@@ -21,18 +22,20 @@ export default function HomePage() {
                     >
                         Shop Now
                     </Link>
-                </div>
+                </Reveal>
             </section>
 
             {/* Featured products */}
             <section className="px-8 md:px-16 py-24 bg-bg">
+                <Reveal>
                 <p className="text-[0.75rem] font-medium tracking-[0.08em] uppercase text-text-muted mb-12">
                     Featured
                 </p>
+                </Reveal>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    {featured.map(product => (
+                    {featured.map((product, i) => (
+                        <Reveal key={product.slug} delay={i * 120}>
                         <Link
-                            key={product.slug}
                             href={`/shop/${product.slug}`}
                             className="group block bg-surface hover:bg-raised transition-colors duration-200"
                         >
@@ -49,6 +52,7 @@ export default function HomePage() {
                                 </p>
                             </div>
                         </Link>
+                        </Reveal>
                     ))}
                 </div>
                 <div className="mt-12">
@@ -63,6 +67,7 @@ export default function HomePage() {
 
             {/* Brand statement */}
             <section className="px-8 md:px-16 py-24 bg-surface">
+                <Reveal>
                 <div className="max-w-[640px]">
                     <h2 className="font-display text-[clamp(1.75rem,4vw,2.75rem)] leading-[1.15] text-text mb-8">
                         Every piece is built once, built right.
@@ -79,6 +84,7 @@ export default function HomePage() {
                         About the maker →
                     </Link>
                 </div>
+                </Reveal>
             </section>
         </main>
     );
