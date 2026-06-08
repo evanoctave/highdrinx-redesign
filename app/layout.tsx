@@ -21,7 +21,7 @@ const bricolageGrotesque = Bricolage_Grotesque({
 export const metadata: Metadata = {
   title: "Highdrinx — Handcrafted Wooden Benches & Display Ledges",
   description:
-    "Hand-crafted wooden benches and display ledges. Each piece built to last.",
+    "Raise Your Spirits. Hand-crafted wooden benches and display ledges. Each piece built to last.",
 };
 
 export default function RootLayout({

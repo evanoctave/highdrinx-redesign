@@ -11,7 +11,7 @@ export default function HomePage() {
             <section className="min-h-[90vh] flex flex-col justify-end px-8 md:px-16 pb-16 md:pb-24 bg-bg">
                 <Reveal className="max-w-[800px]">
                     <p className="text-[0.75rem] font-medium tracking-[0.08em] uppercase text-text-muted mb-6">
-                        Handcrafted in small runs
+                        Raise Your Spirits
                     </p>
                     <h1 className="font-display text-[clamp(3rem,8vw,6rem)] leading-[1.0] tracking-[-0.01em] text-text mb-8">
                         Benches and ledges built to last.
