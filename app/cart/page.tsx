@@ -105,7 +105,9 @@ function CheckoutButton() {
         const res = await fetch('/api/checkout', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ items }),
+            body: JSON.stringify({
+                items: items.map(i => ({ slug: i.slug, quantity: i.quantity })),
+            }),
         });
         if (!res.ok) return;
         const { url } = await res.json();
