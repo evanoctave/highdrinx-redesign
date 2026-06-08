@@ -1,8 +1,117 @@
+'use client';
+
+import { useState } from 'react';
+
+type Status = 'idle' | 'sending' | 'sent' | 'error';
+
 export default function ContactPage() {
-  return (
-    <main>
-      <h1>Contact</h1>
-      {/* TODO: contact form */}
-    </main>
-  );
+    const [status, setStatus] = useState<Status>('idle');
+    const [form, setForm] = useState({ name: '', email: '', message: '' });
+
+    const handleSubmit = async (e: React.FormEvent) => {
+        e.preventDefault();
+        setStatus('sending');
+        // TODO: wire to a form backend (Resend, Formspree, etc.)
+        await new Promise(r => setTimeout(r, 800));
+        setStatus('sent');
+    };
+
+    const field = (key: keyof typeof form) => ({
+        value: form[key],
+        onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+            setForm(f => ({ ...f, [key]: e.target.value })),
+    });
+
+    const inputClass =
+        'bg-raised border-b border-text-muted/40 focus:border-b-2 focus:border-accent outline-none py-3 text-text text-base placeholder:text-text-muted/40 transition-colors duration-200';
+
+    if (status === 'sent') {
+        return (
+            <main className="px-8 md:px-16 py-24 max-w-[640px]">
+                <p className="text-[0.75rem] font-medium tracking-[0.08em] uppercase text-text-muted mb-8">
+                    Contact
+                </p>
+                <h1 className="font-display text-[clamp(1.75rem,4vw,2.75rem)] leading-[1.15] text-text mb-6">
+                    Message sent.
+                </h1>
+                <p className="text-base leading-[1.65] text-text-muted">
+                    We'll be in touch within a couple of days.
+                </p>
+            </main>
+        );
+    }
+
+    return (
+        <main className="px-8 md:px-16 py-24 max-w-[640px]">
+            <p className="text-[0.75rem] font-medium tracking-[0.08em] uppercase text-text-muted mb-8">
+                Contact
+            </p>
+            <h1 className="font-display text-[clamp(1.75rem,4vw,2.75rem)] leading-[1.15] text-text mb-4">
+                Get in touch.
+            </h1>
+            <p className="text-base leading-[1.65] text-text-muted max-w-[68ch] mb-12">
+                Questions about a piece, lead times, or custom work? Use the form below.
+            </p>
+
+            <form onSubmit={handleSubmit} className="flex flex-col gap-8">
+                <div className="flex flex-col gap-2">
+                    <label htmlFor="name" className="text-[0.75rem] font-medium tracking-[0.08em] uppercase text-text-muted">
+                        Name
+                    </label>
+                    <input
+                        id="name"
+                        type="text"
+                        required
+                        placeholder="Your name"
+                        className={inputClass}
+                        {...field('name')}
+                    />
+                </div>
+
+                <div className="flex flex-col gap-2">
+                    <label htmlFor="email" className="text-[0.75rem] font-medium tracking-[0.08em] uppercase text-text-muted">
+                        Email
+                    </label>
+                    <input
+                        id="email"
+                        type="email"
+                        required
+                        placeholder="you@example.com"
+                        className={inputClass}
+                        {...field('email')}
+                    />
+                </div>
+
+                <div className="flex flex-col gap-2">
+                    <label htmlFor="message" className="text-[0.75rem] font-medium tracking-[0.08em] uppercase text-text-muted">
+                        Message
+                    </label>
+                    <textarea
+                        id="message"
+                        required
+                        rows={5}
+                        placeholder="What's on your mind?"
+                        className={`${inputClass} resize-none`}
+                        {...field('message')}
+                    />
+                </div>
+
+                {status === 'error' && (
+                    <p className="text-[0.75rem] font-medium tracking-[0.08em] uppercase text-error">
+                        Something went wrong. Please try again.
+                    </p>
+                )}
+
+                <div>
+                    <button
+                        type="submit"
+                        disabled={status === 'sending'}
+                        className="bg-text text-bg text-[0.75rem] font-medium tracking-[0.08em] uppercase px-10 py-[14px] hover:bg-accent hover:text-text transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px] disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                        {status === 'sending' ? 'Sending…' : 'Send Message'}
+                    </button>
+                </div>
+            </form>
+        </main>
+    );
 }
