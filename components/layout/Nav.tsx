@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
+import { useAuth, UserButton, SignInButton } from '@clerk/nextjs';
 import { useCart } from '@/lib/cart';
 
 const links = [
@@ -15,6 +16,7 @@ export default function Nav() {
     const pathname = usePathname();
     const [open, setOpen] = useState(false);
     const { count } = useCart();
+    const { isSignedIn } = useAuth();
 
     return (
         <nav className="fixed top-0 inset-x-0 z-50 bg-surface">
@@ -42,6 +44,23 @@ export default function Nav() {
                             </li>
                         ))}
                     </ul>
+
+                    {isSignedIn ? (
+                        <UserButton
+                            appearance={{
+                                elements: {
+                                    avatarBox: 'w-7 h-7',
+                                    userButtonPopoverCard: 'bg-surface border border-text-muted/20',
+                                },
+                            }}
+                        />
+                    ) : (
+                        <SignInButton mode="redirect">
+                            <button className="text-[0.75rem] font-medium tracking-[0.08em] uppercase text-text-muted hover:text-text transition-colors duration-200">
+                                Sign In
+                            </button>
+                        </SignInButton>
+                    )}
 
                     <Link
                         href="/cart"

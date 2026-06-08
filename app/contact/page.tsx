@@ -6,14 +6,22 @@ type Status = 'idle' | 'sending' | 'sent' | 'error';
 
 export default function ContactPage() {
     const [status, setStatus] = useState<Status>('idle');
-    const [form, setForm] = useState({ name: '', email: '', message: '' });
+    const [form, setForm] = useState({ name: '', email: '', message: '', honeypot: '' });
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         setStatus('sending');
-        // TODO: wire to a form backend (Resend, Formspree, etc.)
-        await new Promise(r => setTimeout(r, 800));
-        setStatus('sent');
+        try {
+            const res = await fetch('/api/contact', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(form),
+            });
+            if (!res.ok) throw new Error();
+            setStatus('sent');
+        } catch {
+            setStatus('error');
+        }
     };
 
     const field = (key: keyof typeof form) => ({
@@ -54,6 +62,15 @@ export default function ContactPage() {
             </p>
 
             <form onSubmit={handleSubmit} className="flex flex-col gap-8">
+                {/* Honeypot — hidden from real users, bots fill it in */}
+                <input
+                    type="text"
+                    tabIndex={-1}
+                    aria-hidden="true"
+                    className="hidden"
+                    {...field('honeypot')}
+                />
+
                 <div className="flex flex-col gap-2">
                     <label htmlFor="name" className="text-[0.75rem] font-medium tracking-[0.08em] uppercase text-text-muted">
                         Name

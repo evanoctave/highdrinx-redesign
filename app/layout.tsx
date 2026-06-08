@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Young_Serif, Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
+import { ClerkProvider } from "@clerk/nextjs";
 import Nav from "@/components/layout/Nav";
 import Footer from "@/components/layout/Footer";
 import { CartProvider } from "@/lib/cart";
@@ -35,11 +36,13 @@ export default function RootLayout({
       className={`${youngSerif.variable} ${bricolageGrotesque.variable} h-full`}
     >
       <body className="min-h-full flex flex-col">
-        <CartProvider>
-          <Nav />
-          <div className="flex-1 pt-16">{children}</div>
-          <Footer />
-        </CartProvider>
+        <ClerkProvider>
+          <CartProvider>
+            <Nav />
+            <div className="flex-1 pt-16">{children}</div>
+            <Footer />
+          </CartProvider>
+        </ClerkProvider>
       </body>
     </html>
   );
