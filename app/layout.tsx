@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Young_Serif, Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
+import Nav from "@/components/layout/Nav";
+import Footer from "@/components/layout/Footer";
+import { CartProvider } from "@/lib/cart";
 
 const youngSerif = Young_Serif({
   weight: "400",
@@ -31,7 +34,13 @@ export default function RootLayout({
       lang="en"
       className={`${youngSerif.variable} ${bricolageGrotesque.variable} h-full`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <CartProvider>
+          <Nav />
+          <div className="flex-1 pt-16">{children}</div>
+          <Footer />
+        </CartProvider>
+      </body>
     </html>
   );
 }
