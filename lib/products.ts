@@ -3,8 +3,11 @@ export type Product = {
   name: string;
   material: string;
   description: string;
-  dimensions: string;
+  productInfo: string;
+  dimensions: string[];
+  details: string;
   price: number;
+  priceMax: number;
   inStock: boolean;
   images: string[]; // relative paths under /public/images/products/
   category: "bench" | "ledge";
@@ -12,28 +15,56 @@ export type Product = {
 
 export const products: Product[] = [
   {
-    slug: "walnut-low-bench-01",
-    name: "Low Bench No. 1",
-    material: "Solid Walnut",
+    slug: "seven-bench",
+    name: "seven BENCH",
+    material: "Solid Redwood",
     description:
-      "A low, wide bench with clean lines and a hand-oiled finish. Built to sit beside a bed, hold objects, or stand alone as a considered piece in any room.",
-    dimensions: '48"W × 14"D × 16"H',
-    price: 420,
+      "The Highdrinx seven Bench can support up to 3 people or 700lbs of stationary weight. It possess compact versatility with bold discernment. The craftmanship can be experienced in the solidity of every component.",
+    productInfo:
+      "The seven Bench was created backless to accommodate versatile positioning & multiple seating arrangements. Each column base has adjustable shelving to help manage the height of items you choose to display. Sturdy, waterproof supports keep each column base away from excess moisture that could unnaturally weaken surfaces.",
+    dimensions: [
+      "7'5\" long at the crowns of the column bases",
+      "Each column base measures 36\"X30\"W",
+      "Column bases have 19\" square openings",
+      "20\"H seating surface",
+    ],
+    details:
+      "The seven Bench is crafted with solid redwood. Each piece is fastened with weather-resistant components to endure outdoor conditions.",
+    price: 500,
+    priceMax: 585,
     inStock: true,
-    images: ["/images/products/walnut-low-bench-01.jpg"],
+    images: [
+      "/images/products/bench_2.jpg",
+      "/images/products/bench_5.jpg",
+    ],
     category: "bench",
   },
   {
-    slug: "display-ledge-oak-01",
-    name: "Display Ledge No. 1",
-    material: "White Oak",
+    slug: "eleven-bench",
+    name: "eleven BENCH",
+    material: "Solid Redwood",
     description:
-      "A floating display ledge with a shallow lip and a matte soap finish. Holds books, plants, or objects with quiet authority.",
-    dimensions: '36"W × 4"D × 3"H',
-    price: 190,
+      "The Highdrinx eleven Bench can support up to 5 people. They are bold, standalone pieces with elegant versatility. The craftmanship can be seen in every component.",
+    productInfo:
+      "The eleven Bench is created backless to accommodate versatile positioning & multiple seating arrangements. Each column base has adjustable shelving to help manage the height of items you choose to display. Waterproof supports keep the bases of this solid redwood bench away from moisture that could unnaturally weaken surfaces.",
+    dimensions: [
+      "11'6\" long at the crowns of each column base",
+      "Column bases are 36\"X30\" with 19\" square openings",
+      "20\" seat height",
+    ],
+    details:
+      "The eleven Bench is crafted with solid redwood and can support 950lbs of stationary weight. Adjustable two-position shelves are included. Each piece is fastened with weather-resistant components that have been tested to endure outdoor conditions.",
+    price: 685,
+    priceMax: 765,
     inStock: true,
-    images: ["/images/products/display-ledge-oak-01.jpg"],
-    category: "ledge",
+    images: [
+      "/images/products/bench_1.jpg",
+      "/images/products/bench_3.jpg",
+      "/images/products/bench_4.jpg",
+      "/images/products/bench_6.jpg",
+      "/images/products/bench_7.jpg",
+    ],
+    category: "bench",
   },
 ];
 

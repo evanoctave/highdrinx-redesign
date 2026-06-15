@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
@@ -33,24 +34,42 @@ export default function ContactPage() {
     const inputClass =
         'bg-raised border-b border-text-muted/40 focus:border-b-2 focus:border-accent outline-none py-3 text-text text-base placeholder:text-text-muted/40 transition-colors duration-200';
 
+    const bg = (
+        <>
+            <Image
+                src="/images/products/bench_1.jpg"
+                alt=""
+                fill
+                className="object-cover object-center"
+                sizes="100vw"
+            />
+            <div className="absolute inset-0 bg-black/80" />
+        </>
+    );
+
     if (status === 'sent') {
         return (
-            <main className="px-8 md:px-16 py-24 max-w-[640px]">
-                <p className="text-[0.75rem] font-medium tracking-[0.08em] uppercase text-text-muted mb-8">
-                    Contact
-                </p>
-                <h1 className="font-display text-[clamp(1.75rem,4vw,2.75rem)] leading-[1.15] text-text mb-6">
-                    Message sent.
-                </h1>
-                <p className="text-base leading-[1.65] text-text-muted">
-                    We'll be in touch within a couple of days.
-                </p>
+            <main className="relative px-8 md:px-16 py-24 min-h-screen overflow-hidden">
+                {bg}
+                <div className="relative max-w-[640px]">
+                    <p className="text-[0.75rem] font-medium tracking-[0.08em] uppercase text-text-muted mb-8">
+                        Contact
+                    </p>
+                    <h1 className="font-display text-[clamp(1.75rem,4vw,2.75rem)] leading-[1.15] text-text mb-6">
+                        Message sent.
+                    </h1>
+                    <p className="text-base leading-[1.65] text-text-muted">
+                        We'll be in touch within a couple of days.
+                    </p>
+                </div>
             </main>
         );
     }
 
     return (
-        <main className="px-8 md:px-16 py-24 max-w-[640px]">
+        <main className="relative px-8 md:px-16 py-24 min-h-screen overflow-hidden">
+            {bg}
+            <div className="relative max-w-[640px]">
             <p className="text-[0.75rem] font-medium tracking-[0.08em] uppercase text-text-muted mb-8">
                 Contact
             </p>
@@ -129,6 +148,7 @@ export default function ContactPage() {
                     </button>
                 </div>
             </form>
+            </div>
         </main>
     );
 }

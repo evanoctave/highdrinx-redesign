@@ -1,11 +1,20 @@
 import Link from 'next/link';
+import Image from 'next/image';
 
 export default function AboutPage() {
     return (
         <main>
             {/* Maker intro */}
-            <section className="px-8 md:px-16 py-24 bg-bg">
-                <div className="max-w-[800px]">
+            <section className="relative px-8 md:px-16 py-24 overflow-hidden">
+                <Image
+                    src="/images/products/bench_6.jpg"
+                    alt=""
+                    fill
+                    className="object-cover object-center"
+                    sizes="100vw"
+                />
+                <div className="absolute inset-0 bg-black/78" />
+                <div className="relative max-w-[800px]">
                     <p className="text-[0.75rem] font-medium tracking-[0.08em] uppercase text-text-muted mb-8">
                         The Maker
                     </p>
@@ -13,49 +22,65 @@ export default function AboutPage() {
                         Built by hand, in small runs.
                     </h1>
                     <p className="text-base leading-[1.65] text-text-muted max-w-[68ch] mb-6">
-                        Highdrinx makes benches and display ledges from solid walnut and white oak.
+                        Highdrinx makes benches and display ledges from solid redwood.
                         Every piece is cut, joined, and finished by hand in a single workshop.
                         No production line. No outsourced finishing. The wood is selected for
                         figure and character, not uniformity.
                     </p>
                     <p className="text-base leading-[1.65] text-text-muted max-w-[68ch]">
-                        Pieces are built to order. Lead time is three to four weeks, depending
-                        on the queue. If you need something sooner, get in touch — sometimes
-                        the timing works out.
+                        Pieces are built to order. Lead time is five to seven business days,
+                        depending on the queue. If you need something sooner, get in touch —
+                        sometimes the timing works out.
                     </p>
                 </div>
             </section>
 
             {/* Materials */}
-            <section className="px-8 md:px-16 py-24 bg-surface">
-                <p className="text-[0.75rem] font-medium tracking-[0.08em] uppercase text-text-muted mb-12">
-                    Materials
-                </p>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-[800px]">
-                    <div>
-                        <h2 className="font-display text-[1.375rem] text-text leading-[1.15] mb-4">
-                            Solid Walnut
-                        </h2>
-                        <p className="text-base leading-[1.65] text-text-muted">
-                            American black walnut. Hand-oiled with a pure tung oil finish.
-                            The surface deepens with age and handling. No polyurethane.
-                        </p>
-                    </div>
-                    <div>
-                        <h2 className="font-display text-[1.375rem] text-text leading-[1.15] mb-4">
-                            White Oak
-                        </h2>
-                        <p className="text-base leading-[1.65] text-text-muted">
-                            Domestic white oak, quarter-sawn where available. Soap-finished
-                            to keep the grain open and the color cool.
-                        </p>
+            <section className="relative px-8 md:px-16 py-24 overflow-hidden">
+                <Image
+                    src="/images/products/bench_2.jpg"
+                    alt=""
+                    fill
+                    className="object-cover object-center"
+                    sizes="100vw"
+                />
+                <div className="absolute inset-0 bg-black/80" />
+                <div className="relative">
+                    <p className="text-[0.75rem] font-medium tracking-[0.08em] uppercase text-text-muted mb-12">
+                        Materials
+                    </p>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-[800px]">
+                        <div>
+                            <h2 className="font-display text-[1.375rem] text-text leading-[1.15] mb-4">
+                                Primary Wood
+                            </h2>
+                            <p className="text-base leading-[1.65] text-text-muted">
+                                [Your primary wood species here — origin, grade, and finish method. Describe how it weathers and ages.]
+                            </p>
+                        </div>
+                        <div>
+                            <h2 className="font-display text-[1.375rem] text-text leading-[1.15] mb-4">
+                                Secondary Wood
+                            </h2>
+                            <p className="text-base leading-[1.65] text-text-muted">
+                                [Your secondary wood species here — origin, cut type, and finish method. Describe the look and feel.]
+                            </p>
+                        </div>
                     </div>
                 </div>
             </section>
 
             {/* Process */}
-            <section className="px-8 md:px-16 py-24 bg-bg">
-                <div className="max-w-[640px]">
+            <section className="relative px-8 md:px-16 py-24 overflow-hidden">
+                <Image
+                    src="/images/products/bench_5.jpg"
+                    alt=""
+                    fill
+                    className="object-cover object-center"
+                    sizes="100vw"
+                />
+                <div className="absolute inset-0 bg-black/78" />
+                <div className="relative max-w-[640px]">
                     <p className="text-[0.75rem] font-medium tracking-[0.08em] uppercase text-text-muted mb-8">
                         Process
                     </p>

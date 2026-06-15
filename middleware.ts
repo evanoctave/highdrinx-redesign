@@ -1,4 +1,4 @@
-import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server';
+/* import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server';
 
 const isProtectedRoute = createRouteMatcher(['/account(.*)']);
 
@@ -14,3 +14,9 @@ export const config = {
         '/(api|trpc)(.*)',
     ],
 };
+*/
+import { NextResponse } from 'next/server';
+
+export default function middleware() {
+    return NextResponse.next();
+}

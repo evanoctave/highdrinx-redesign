@@ -1,20 +1,35 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { useCart } from '@/lib/cart';
 
 export default function CartPage() {
     const { items, remove, setQty, total, count } = useCart();
 
+    const bg = (
+        <>
+            <Image
+                src="/images/products/bench_3.jpg"
+                alt=""
+                fill
+                className="object-cover object-center"
+                sizes="100vw"
+            />
+            <div className="absolute inset-0 bg-black/80" />
+        </>
+    );
+
     if (items.length === 0) {
         return (
-            <main className="px-8 md:px-16 py-24 flex flex-col items-start">
-                <h1 className="font-display text-[clamp(1.75rem,4vw,2.75rem)] leading-[1.15] text-text mb-6">
+            <main className="relative px-8 md:px-16 py-24 min-h-screen overflow-hidden flex flex-col items-start">
+                {bg}
+                <h1 className="relative font-display text-[clamp(1.75rem,4vw,2.75rem)] leading-[1.15] text-text mb-6">
                     Your cart is empty.
                 </h1>
                 <Link
                     href="/shop"
-                    className="text-[0.75rem] font-medium tracking-[0.08em] uppercase text-text-muted hover:text-text transition-colors duration-200"
+                    className="relative text-[0.75rem] font-medium tracking-[0.08em] uppercase text-text-muted hover:text-text transition-colors duration-200"
                 >
                     Browse the shop →
                 </Link>
@@ -23,7 +38,9 @@ export default function CartPage() {
     }
 
     return (
-        <main className="px-8 md:px-16 py-16 max-w-[900px]">
+        <main className="relative px-8 md:px-16 py-16 min-h-screen overflow-hidden">
+            {bg}
+            <div className="relative max-w-[900px]">
             <h1 className="font-display text-[clamp(1.75rem,4vw,2.75rem)] leading-[1.15] text-text mb-12">
                 Cart
             </h1>
@@ -93,6 +110,7 @@ export default function CartPage() {
                 </div>
 
                 <CheckoutButton />
+            </div>
             </div>
         </main>
     );
