@@ -59,7 +59,7 @@ export default function ContactPage() {
                         Message sent.
                     </h1>
                     <p className="text-base leading-[1.65] text-text-muted">
-                        We'll be in touch within a couple of days.
+                        We&apos;ll be in touch within a couple of days.
                     </p>
                 </div>
             </main>

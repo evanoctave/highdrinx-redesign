@@ -10,8 +10,8 @@ export default function CheckoutSuccessPage() {
                 Thank you.
             </h1>
             <p className="text-base leading-[1.65] text-text-muted max-w-[68ch] mb-8">
-                Your order is confirmed. You'll receive a confirmation email shortly.
-                Lead time is three to four weeks — we'll be in touch as your piece
+                Your order is confirmed. You&apos;ll receive a confirmation email shortly.
+                Lead time is three to four weeks — we&apos;ll be in touch as your piece
                 nears completion.
             </p>
             <Link
